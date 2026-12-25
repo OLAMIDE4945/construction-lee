@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lee Newman Construction Inc. | Luxury Custom Homes &amp; Renovations — Palm Beach Gardens, FL</title>
+  <meta name="description" content="Lee Newman Construction Inc. — Premier luxury residential and commercial construction led by President Lee Newman in Palm Beach Gardens, FL.">
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0f171e',
+            slateDeep: '#11181f',
+            alabaster: '#f8f6f2',
+            brass: '#b89b6a',
+            brassDark: '#9e8253',
+            charcoal: '#2b2f33',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base styling & refined scrollbar */
+    body {
+      background-color: #f8f6f2;
+      color: #2b2f33;
+      overflow-x: hidden;
+    }
+
+    /* Classic Preloader / Transition Overlay */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #0f171e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-line-track {
+      width: 180px;
+      height: 1px;
+      background-color: rgba(184, 155, 106, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+    }
+
+    .preloader-line-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background-color: #b89b6a;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hero slow Ken Burns animation */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1%, -0.5%, 0); }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 22s ease-out infinite alternate;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll indicator pulse */
+    @keyframes scrollDrop {
+      0% { transform: translateY(-100%); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translateY(100%); opacity: 0; }
+    }
+    .scroll-indicator-line {
+      animation: scrollDrop 2.2s ease-in-out infinite;
+    }
+
+    /* Portfolio filter transition */
+    .portfolio-item {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .portfolio-item.is-filtered-out {
+      display: none;
+    }
+
+    /* Header scrolled state */
+    #main-header.scrolled {
+      background-color: rgba(17, 24, 31, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.28);
+      padding-top: 0.9rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(184, 155, 106, 0.18);
+    }
+
+    /* Architectural framed border accent */
+    .brass-frame::before {
+      content: '';
+      position: absolute;
+      inset: -14px 14px 14px -14px;
+      border: 1px solid #b89b6a;
+      z-index: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass selection:text-white">
+
+  <!-- ==================== CLASSIC PRELOADER & TRANSITION SCREEN ==================== -->
+  <div id="preloader" role="status" aria-label="Loading Lee Newman Construction Inc.">
+    <div class="text-center px-6">
+      <div class="inline-flex items-center justify-center w-20 h-20 border border-brass/50 mb-5 rounded-sm">
+        <span class="font-serif text-3xl tracking-[0.18em] text-brass font-light pl-[0.18em]">LN</span>
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl tracking-[0.22em] text-alabaster uppercase font-normal">
+        Lee Newman
+      </h2>
+      <p class="font-sans text-[10px] sm:text-xs tracking-[0.38em] text-brass uppercase mt-2">
+        Construction Inc.
+      </p>
+      <div class="preloader-line-track mx-auto">
+        <div id="preloader-fill" class="preloader-line-fill"></div>
+      </div>
+      <p class="text-[10px] tracking-[0.28em] text-alabaster/50 uppercase mt-4">
+        Palm Beach Gardens &bull; Florida
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-5 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#home" data-transition="true" class="group flex flex-col focus:outline-none">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.16em] text-white uppercase leading-none group-hover:text-brass transition-colors">
+          Lee Newman
+        </span>
+        <span class="font-sans text-[9px] tracking-[0.34em] text-brass uppercase mt-1.5">
+          Construction Inc.
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-8" aria-label="Primary Navigation">
+        <a href="#home" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">Home</a>
+        <a href="#about" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">About</a>
+        <a href="#services" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">Services</a>
+        <a href="#portfolio" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">Portfolio</a>
+        <a href="#process" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">Process</a>
+        <a href="#contact" data-transition="true" class="text-[11px] uppercase tracking-[0.2em] text-white/90 hover:text-brass transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop Right Actions -->
+      <div class="hidden lg:flex items-center space-x-6">
+        <a href="tel:5615431254" class="text-xs tracking-[0.14em] text-white/90 hover:text-brass transition-colors flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+          </svg>
+          (561) 543-1254
+        </a>
+        <a href="#contact" data-transition="true" class="border border-brass text-brass hover:bg-brass hover:text-obsidian text-[11px] uppercase tracking-[0.2em] px-5 py-2.5 transition-all duration-300 rounded-sm">
+          Request Consultation
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="lg:hidden text-white p-2 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE SLIDE-OUT DRAWER ==================== -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300">
+    <div id="mobile-backdrop" class="absolute inset-0 bg-obsidian/80 backdrop-blur-sm"></div>
+    <aside class="absolute top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-obsidian border-l border-brass/25 p-8 flex flex-col justify-between transform translate-x-full transition-transform duration-300" id="mobile-panel">
+      <div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-6">
+          <div>
+            <span class="font-serif text-xl tracking-[0.16em] text-white uppercase block leading-none">Lee Newman</span>
+            <span class="font-sans text-[8px] tracking-[0.34em] text-brass uppercase mt-1 block">Construction Inc.</span>
+          </div>
+          <button id="mobile-close-btn" aria-label="Close Menu" class="text-white/70 hover:text-brass p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col space-y-5 mt-8">
+          <a href="#home" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">Home</a>
+          <a href="#about" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">About</a>
+          <a href="#services" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">Services</a>
+          <a href="#portfolio" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">Portfolio</a>
+          <a href="#process" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">Process</a>
+          <a href="#contact" data-transition="true" class="mobile-link font-serif text-2xl text-white hover:text-brass transition-colors">Contact</a>
+        </nav>
+      </div>
+      <div class="border-t border-white/10 pt-6">
+        <p class="text-[10px] uppercase tracking-[0.25em] text-brass mb-2">Direct Line</p>
+        <a href="tel:5615431254" class="text-white text-lg font-serif tracking-wider hover:text-brass block mb-4">(561) 543-1254</a>
+        <a href="#contact" data-transition="true" class="mobile-link block text-center bg-brass text-obsidian text-[11px] uppercase tracking-[0.2em] py-3 font-medium rounded-sm">
+          Request Consultation
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-obsidian">
+    <!-- Background Image with Ken Burns -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85"
+        onerror="this.src='https://placehold.co/1920x1080/11181f/b89b6a?text=Lee+Newman+Construction'"
+        alt="Luxury custom estate in Palm Beach Gardens, Florida"
+        class="w-full h-full object-cover animate-ken-burns"
+      >
+      <!-- Classic Architectural Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/55 to-obsidian/90"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-24 pb-20">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-brass mb-6">
+        Palm Beach Gardens &bull; Luxury Custom Builder
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-[72px] text-white font-normal leading-[1.08] tracking-tight mb-7">
+        Timeless Craftsmanship in Palm Beach Gardens
+      </h1>
+      <p class="text-sm sm:text-base lg:text-lg text-alabaster/85 max-w-2xl mx-auto font-light leading-relaxed mb-10">
+        Bespoke custom residences, architectural renovations, and fine commercial construction personally led by President Lee Newman.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a href="#portfolio" data-transition="true" class="w-full sm:w-auto bg-brass hover:bg-brassDark text-obsidian text-[11px] uppercase tracking-[0.22em] font-semibold px-9 py-4 transition-all duration-300 rounded-sm">
+          View Portfolio
+        </a>
+        <a href="#contact" data-transition="true" class="w-full sm:w-auto border border-white/40 hover:border-brass text-white hover:text-brass text-[11px] uppercase tracking-[0.22em] px-9 py-4 transition-all duration-300 rounded-sm">
+          Schedule a Consultation
+        </a>
+      </div>
+    </div>
+
+    <!-- Animated Scroll Indicator -->
+    <a href="#about" aria-label="Scroll to About Section" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 group">
+      <span class="text-[9px] uppercase tracking-[0.3em] text-white/60 group-hover:text-brass transition-colors">Scroll</span>
+      <div class="w-px h-10 bg-white/20 relative overflow-hidden">
+        <div class="w-full h-1/2 bg-brass scroll-indicator-line"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- ==================== ABOUT / LEADERSHIP SECTION ==================== -->
+  <section id="about" class="py-24 lg:py-32 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+        <!-- Framed Architectural Image -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative brass-frame ml-3 mt-3">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
+              onerror="this.src='https://placehold.co/900x1100/2b2f33/b89b6a?text=Fine+Architecture'"
+              alt="Custom architectural residence crafted by Lee Newman Construction Inc."
+              class="relative z-10 w-full h-[460px] lg:h-[580px] object-cover shadow-2xl rounded-sm"
+            >
+          </div>
+        </div>
+
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-6 reveal">
+          <p class="text-[11px] uppercase tracking-[0.32em] text-brass font-medium mb-3">
+            About the Firm
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-slateDeep leading-[1.12] mb-6">
+            Building Enduring Legacies Under Proven Leadership
+          </h2>
+          <div class="w-16 h-px bg-brass mb-7"></div>
+          <p class="text-charcoal/85 leading-relaxed mb-5 font-light text-[15px]">
+            Founded on an unwavering commitment to structural integrity and architectural precision, <strong class="font-medium text-slateDeep">Lee Newman Construction Inc.</strong> serves discerning homeowners, architects, and commercial clients across Palm Beach Gardens and South Florida.
+          </p>
+          <p class="text-charcoal/85 leading-relaxed mb-8 font-light text-[15px]">
+            Personally directed by <strong class="font-medium text-slateDeep">President Lee Newman</strong>, our firm pairs old-world craftsmanship with disciplined, transparent project management. From coastal custom estates to intricate interior renovations, every detail is executed to the highest standard.
+          </p>
+
+          <!-- Key Stats Row -->
+          <div class="grid grid-cols-3 gap-6 border-t border-b border-slateDeep/15 py-7 mb-8">
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-slateDeep mb-1">100%</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-charcoal/70">Principal Oversight</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-slateDeep mb-1">On-Time</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-charcoal/70">Milestone Delivery</p>
+            </div>
+            <div>
+              <p class="font-serif text-3xl sm:text-4xl text-slateDeep mb-1">FL Lic.</p>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-charcoal/70">Licensed &amp; Insured</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6">
+            <a href="#contact" data-transition="true" class="bg-slateDeep hover:bg-brass hover:text-obsidian text-white text-[11px] uppercase tracking-[0.22em] px-8 py-3.5 transition-all duration-300 rounded-sm">
+              Meet With Lee Newman
+            </a>
+            <div class="text-xs text-charcoal/75">
+              <span class="block font-serif italic text-base text-slateDeep">Lee Newman</span>
+              <span class="uppercase tracking-[0.2em] text-[10px]">President</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-24 lg:py-32 bg-white border-t border-slateDeep/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.32em] text-brass font-medium mb-3">
+          Our Capabilities
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-slateDeep mb-5">
+          Comprehensive Construction Services
+        </h2>
+        <div class="w-16 h-px bg-brass mx-auto mb-5"></div>
+        <p class="text-sm sm:text-[15px] text-charcoal/75 font-light leading-relaxed">
+          Tailored general contracting solutions designed for architectural distinction, schedule certainty, and lasting value.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Service 1 -->
+        <article class="group bg-alabaster p-10 lg:p-12 border border-slateDeep/8 hover:border-brass/60 transition-all duration-500 hover:-translate-y-1.5 rounded-sm reveal">
+          <div class="flex items-start justify-between mb-6">
+            <span class="font-serif text-3xl text-brass/80">01</span>
+            <svg class="w-7 h-7 text-slateDeep group-hover:text-brass transition-colors" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-slateDeep mb-3">Custom Luxury Homes</h3>
+          <div class="w-10 h-px bg-brass mb-5 group-hover:w-20 transition-all duration-500"></div>
+          <p class="text-sm text-charcoal/80 leading-relaxed font-light">
+            Ground-up custom estates built in close collaboration with premier architects and designers—engineered for South Florida coastal resilience and timeless curb appeal.
+          </p>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="group bg-alabaster p-10 lg:p-12 border border-slateDeep/8 hover:border-brass/60 transition-all duration-500 hover:-translate-y-1.5 rounded-sm reveal">
+          <div class="flex items-start justify-between mb-6">
+            <span class="font-serif text-3xl text-brass/80">02</span>
+            <svg class="w-7 h-7 text-slateDeep group-hover:text-brass transition-colors" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-slateDeep mb-3">Architectural Renovations &amp; Additions</h3>
+          <div class="w-10 h-px bg-brass mb-5 group-hover:w-20 transition-all duration-500"></div>
+          <p class="text-sm text-charcoal/80 leading-relaxed font-light">
+            Seamless structural expansions, guest casitas, and whole-residence transformations that harmonize new architectural spaces with existing elegance.
+          </p>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="group bg-alabaster p-10 lg:p-12 border border-slateDeep/8 hover:border-brass/60 transition-all duration-500 hover:-translate-y-1.5 rounded-sm reveal">
+          <div class="flex items-start justify-between mb-6">
+            <span class="font-serif text-3xl text-brass/80">03</span>
+            <svg class="w-7 h-7 text-slateDeep group-hover:text-brass transition-colors" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-slateDeep mb-3">Estate Remodeling &amp; Interiors</h3>
+          <div class="w-10 h-px bg-brass mb-5 group-hover:w-20 transition-all duration-500"></div>
+          <p class="text-sm text-charcoal/80 leading-relaxed font-light">
+            Refined kitchen suites, custom millwork, natural stone installations, spa-grade primary baths, and outdoor living pavilions tailored to your lifestyle.
+          </p>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="group bg-alabaster p-10 lg:p-12 border border-slateDeep/8 hover:border-brass/60 transition-all duration-500 hover:-translate-y-1.5 rounded-sm reveal">
+          <div class="flex items-start justify-between mb-6">
+            <span class="font-serif text-3xl text-brass/80">04</span>
+            <svg class="w-7 h-7 text-slateDeep group-hover:text-brass transition-colors" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-slateDeep mb-3">Project Management &amp; Pre-Construction</h3>
+          <div class="w-10 h-px bg-brass mb-5 group-hover:w-20 transition-all duration-500"></div>
+          <p class="text-sm text-charcoal/80 leading-relaxed font-light">
+            Feasibility studies, detailed cost estimating, permitting coordination, value engineering, and dedicated on-site supervision from blueprint to handover.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PORTFOLIO SECTION ==================== -->
+  <section id="portfolio" class="py-24 lg:py-32 bg-alabaster border-t border-slateDeep/5">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.32em] text-brass font-medium mb-3">
+            Selected Works
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-slateDeep">
+            Signature Portfolio
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Portfolio Projects">
+          <button data-filter="all" class="filter-btn active bg-slateDeep text-white text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-slateDeep transition-colors rounded-sm">All</button>
+          <button data-filter="custom-homes" class="filter-btn bg-transparent text-charcoal hover:border-brass text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-slateDeep/20 transition-colors rounded-sm">Custom Homes</button>
+          <button data-filter="renovations" class="filter-btn bg-transparent text-charcoal hover:border-brass text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-slateDeep/20 transition-colors rounded-sm">Renovations</button>
+          <button data-filter="interiors" class="filter-btn bg-transparent text-charcoal hover:border-brass text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-slateDeep/20 transition-colors rounded-sm">Interiors</button>
+          <button data-filter="exteriors" class="filter-btn bg-transparent text-charcoal hover:border-brass text-[10px] uppercase tracking-[0.2em] px-4 py-2.5 border border-slateDeep/20 transition-colors rounded-sm">Exteriors</button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Project 1 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="custom-homes"
+             data-title="The Sedona Coastal Estate"
+             data-location="Palm Beach Gardens, FL"
+             data-scope="New Ground-Up Custom Residence"
+             data-sqft="6,850 Sq. Ft."
+             data-img="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85"
+             data-desc="A contemporary coastal residence blending limestone terraces, hurricane-impact floor-to-ceiling glazing, and resort-style outdoor entertaining areas.">
+          <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" alt="The Sedona Coastal Estate" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Custom Homes</span>
+            <h3 class="font-serif text-2xl text-white">The Sedona Coastal Estate</h3>
+            <p class="text-xs text-white/70 mt-1">Palm Beach Gardens &bull; 6,850 Sq. Ft.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="interiors"
+             data-title="Marble &amp; Brass Chef's Kitchen"
+             data-location="Jupiter Island, FL"
+             data-scope="Full Interior Architectural Remodel"
+             data-sqft="1,200 Sq. Ft. Suite"
+             data-img="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+             data-desc="Bespoke white oak cabinetry, book-matched stone waterfall islands, unlacquered brass hardware, and integrated appliance paneling.">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Marble and Brass Kitchen" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Interiors</span>
+            <h3 class="font-serif text-2xl text-white">Marble &amp; Brass Chef's Kitchen</h3>
+            <p class="text-xs text-white/70 mt-1">Jupiter Island &bull; Interior Suite</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="exteriors"
+             data-title="Old Palm Courtyard Pool"
+             data-location="Palm Beach Gardens, FL"
+             data-scope="Exterior Pavilion &amp; Poolscape"
+             data-sqft="3,400 Sq. Ft. Outdoor"
+             data-img="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1400&q=85"
+             data-desc="Resort-caliber outdoor living featuring coral stone decking, custom cedar-ceiling loggia, summer kitchen, and infinity-edge saltwater pool.">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80" alt="Old Palm Courtyard Pool" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Exteriors</span>
+            <h3 class="font-serif text-2xl text-white">Old Palm Courtyard Pool</h3>
+            <p class="text-xs text-white/70 mt-1">Palm Beach Gardens &bull; Outdoor Living</p>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="renovations"
+             data-title="Intracoastal Villa Restoration"
+             data-location="North Palm Beach, FL"
+             data-scope="Whole-Home Architectural Renovation"
+             data-sqft="5,200 Sq. Ft."
+             data-img="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85"
+             data-desc="A complete structural and aesthetic modernization preserving classic Florida estate proportions while introducing open-concept waterfront living.">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="Intracoastal Villa Restoration" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Renovations</span>
+            <h3 class="font-serif text-2xl text-white">Intracoastal Villa Restoration</h3>
+            <p class="text-xs text-white/70 mt-1">North Palm Beach &bull; 5,200 Sq. Ft.</p>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="interiors"
+             data-title="The Grand Salon &amp; Library"
+             data-location="Palm Beach, FL"
+             data-scope="Custom Millwork &amp; Living Spaces"
+             data-sqft="2,100 Sq. Ft."
+             data-img="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+             data-desc="Double-height living room anchored by custom architectural millwork, wide-plank European oak flooring, and curated ambient lighting.">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="The Grand Salon and Library" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Interiors</span>
+            <h3 class="font-serif text-2xl text-white">The Grand Salon &amp; Library</h3>
+            <p class="text-xs text-white/70 mt-1">Palm Beach &bull; Custom Millwork</p>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="portfolio-item group relative overflow-hidden bg-slateDeep cursor-pointer rounded-sm reveal"
+             data-category="custom-homes"
+             data-title="BallenIsles Modern Classic"
+             data-location="Palm Beach Gardens, FL"
+             data-scope="Custom Home &amp; Guest House"
+             data-sqft="7,400 Sq. Ft."
+             data-img="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85"
+             data-desc="A commanding golf-course estate merging crisp white stucco elevations, dark bronze fenestration, and lush tropical landscape architecture.">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" alt="BallenIsles Modern Classic" class="w-full h-80 object-cover transition-transform duration-700 group-hover:scale-105 opacity-95 group-hover:opacity-70">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex flex-col justify-end p-6">
+            <span class="text-[10px] uppercase tracking-[0.24em] text-brass mb-1">Custom Homes</span>
+            <h3 class="font-serif text-2xl text-white">BallenIsles Modern Classic</h3>
+            <p class="text-xs text-white/70 mt-1">Palm Beach Gardens &bull; 7,400 Sq. Ft.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BUILDING PROCESS SECTION ==================== -->
+  <section id="process" class="py-24 lg:py-32 bg-obsidian text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.32em] text-brass font-medium mb-3">
+          How We Build
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-white mb-5">
+          The Building Process
+        </h2>
+        <div class="w-16 h-px bg-brass mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+        <!-- Step 01 -->
+        <div class="border-t border-brass/40 pt-8 reveal">
+          <span class="font-serif text-4xl text-brass block mb-4">01</span>
+          <h3 class="font-serif text-2xl text-white mb-3">Consultation &amp; Vision</h3>
+          <p class="text-sm text-alabaster/70 font-light leading-relaxed">
+            Initial meeting with President Lee Newman to review site conditions, architectural aspirations, lifestyle needs, and target timeline.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="border-t border-brass/40 pt-8 reveal">
+          <span class="font-serif text-4xl text-brass block mb-4">02</span>
+          <h3 class="font-serif text-2xl text-white mb-3">Architectural Planning &amp; Budgeting</h3>
+          <p class="text-sm text-alabaster/70 font-light leading-relaxed">
+            Transparent pre-construction estimating, value engineering, engineering coordination, and Palm Beach County permitting.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="border-t border-brass/40 pt-8 reveal">
+          <span class="font-serif text-4xl text-brass block mb-4">03</span>
+          <h3 class="font-serif text-2xl text-white mb-3">Precision Construction</h3>
+          <p class="text-sm text-alabaster/70 font-light leading-relaxed">
+            Daily on-site supervision, vetted master tradesmen, rigorous quality control checkpoints, and clear weekly progress updates.
+          </p>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="border-t border-brass/40 pt-8 reveal">
+          <span class="font-serif text-4xl text-brass block mb-4">04</span>
+          <h3 class="font-serif text-2xl text-white mb-3">Final Walkthrough &amp; Handover</h3>
+          <p class="text-sm text-alabaster/70 font-light leading-relaxed">
+            Comprehensive white-glove inspection, complete systems orientation, warranty documentation, and ongoing estate care support.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & CONSULTATION SECTION ==================== -->
+  <section id="contact" class="py-24 lg:py-32 bg-alabaster">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
+        <!-- Direct Company Info -->
+        <div class="lg:col-span-5 reveal">
+          <p class="text-[11px] uppercase tracking-[0.32em] text-brass font-medium mb-3">
+            Start a Conversation
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-slateDeep leading-[1.12] mb-6">
+            Schedule a Private Consultation
+          </h2>
+          <div class="w-16 h-px bg-brass mb-8"></div>
+          <p class="text-sm sm:text-[15px] text-charcoal/80 font-light leading-relaxed mb-10">
+            Whether planning a ground-up custom estate or an architectural renovation, we welcome the opportunity to discuss your vision.
+          </p>
+
+          <div class="space-y-6 border-t border-slateDeep/15 pt-8">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-brass mb-1">Company</p>
+              <p class="font-serif text-xl text-slateDeep">Lee Newman Construction Inc.</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-brass mb-1">President</p>
+              <p class="text-charcoal font-medium">Lee Newman</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-brass mb-1">Office Address</p>
+              <p class="text-charcoal leading-relaxed">
+                259 Sedona Way<br>
+                Palm Beach Gardens, FL 33418-1718
+              </p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.25em] text-brass mb-1">Phone</p>
+              <a href="tel:5615431254" class="font-serif text-2xl text-slateDeep hover:text-brass transition-colors">
+                (561) 543-1254
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Netlify-Ready Inquiry Form -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white p-8 sm:p-12 border border-slateDeep/10 shadow-xl rounded-sm">
+            <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-6">
+              <!-- Hidden Netlify Form Fields -->
+              <input type="hidden" name="form-name" value="contact">
+              <p class="hidden">
+                <label>Don’t fill this out if you’re human: <input name="bot-field"></label>
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="fullName" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Full Name *</label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="John Smith"
+                         class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm">
+                </div>
+                <div>
+                  <label for="email" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Email Address *</label>
+                  <input type="email" id="email" name="email" required placeholder="john@example.com"
+                         class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="phone" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Phone Number *</label>
+                  <input type="tel" id="phone" name="phone" required placeholder="(561) 000-0000"
+                         class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm">
+                </div>
+                <div>
+                  <label for="projectType" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Project Type</label>
+                  <select id="projectType" name="projectType"
+                          class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm">
+                    <option value="Custom Luxury Home">Custom Luxury Home</option>
+                    <option value="Architectural Renovation & Addition">Architectural Renovation &amp; Addition</option>
+                    <option value="Estate Remodeling & Interiors">Estate Remodeling &amp; Interiors</option>
+                    <option value="Commercial Construction">Commercial Construction</option>
+                    <option value="Pre-Construction Consultation">Pre-Construction Consultation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="budget" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Estimated Budget</label>
+                <select id="budget" name="budget"
+                        class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm">
+                  <option value="$250k – $500k">$250,000 – $500,000</option>
+                  <option value="$500k – $1M">$500,000 – $1,000,000</option>
+                  <option value="$1M – $2.5M" selected>$1,000,000 – $2,500,000</option>
+                  <option value="$2.5M+">$2,500,000+</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-[10px] uppercase tracking-[0.22em] text-charcoal/80 mb-2">Project Details *</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us about your property, timeline, and vision..."
+                          class="w-full border border-slateDeep/20 px-4 py-3 text-sm focus:outline-none focus:border-brass transition-colors bg-alabaster/40 rounded-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full bg-slateDeep hover:bg-brass hover:text-obsidian text-white text-[11px] uppercase tracking-[0.24em] font-medium py-4 transition-all duration-300 rounded-sm">
+                Submit Consultation Request
+              </button>
+            </form>
+
+            <!-- Confirmation Message -->
+            <div id="form-success" class="hidden text-center py-10">
+              <div class="w-14 h-14 mx-auto border border-brass rounded-full flex items-center justify-center mb-5 text-brass">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-3xl text-slateDeep mb-3">Thank You</h3>
+              <p class="text-sm text-charcoal/80 max-w-md mx-auto leading-relaxed">
+                Your consultation request has been received. President Lee Newman’s office will contact you shortly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slateDeep text-white/80 py-16 border-t border-brass/25">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <div class="inline-flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 border border-brass/50 flex items-center justify-center rounded-sm">
+              <span class="font-serif text-xl text-brass tracking-widest pl-1">LN</span>
+            </div>
+            <div>
+              <span class="font-serif text-2xl tracking-[0.14em] text-white uppercase block leading-none">Lee Newman</span>
+              <span class="font-sans text-[9px] tracking-[0.34em] text-brass uppercase mt-1 block">Construction Inc.</span>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 leading-relaxed max-w-sm mt-3">
+            Premier residential and commercial construction led by President Lee Newman in Palm Beach Gardens, Florida.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-[10px] uppercase tracking-[0.25em] text-brass mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#home" data-transition="true" class="hover:text-brass transition-colors">Home</a></li>
+            <li><a href="#about" data-transition="true" class="hover:text-brass transition-colors">About</a></li>
+            <li><a href="#services" data-transition="true" class="hover:text-brass transition-colors">Services</a></li>
+            <li><a href="#portfolio" data-transition="true" class="hover:text-brass transition-colors">Portfolio</a></li>
+            <li><a href="#process" data-transition="true" class="hover:text-brass transition-colors">Process</a></li>
+            <li><a href="#contact" data-transition="true" class="hover:text-brass transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-[10px] uppercase tracking-[0.25em] text-brass mb-4">Contact</h4>
+          <p class="text-xs leading-relaxed text-white/75 mb-2">
+            259 Sedona Way<br>
+            Palm Beach Gardens, FL 33418-1718
+          </p>
+          <a href="tel:5615431254" class="text-sm font-serif text-brass hover:text-white transition-colors tracking-wider">
+            (561) 543-1254
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/50 gap-3">
+        <p>&copy; 2026 Lee Newman Construction Inc. All Rights Reserved.</p>
+        <p>Palm Beach Gardens, Florida</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PORTFOLIO LIGHTBOX MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-sm">
+    <div class="bg-white max-w-4xl w-full rounded-sm overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 relative">
+      <button id="modal-close" aria-label="Close Project Details" class="absolute top-3 right-3 z-10 w-9 h-9 bg-obsidian/70 hover:bg-brass text-white hover:text-obsidian flex items-center justify-center transition-colors rounded-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="md:col-span-7 bg-obsidian">
+        <img id="modal-img" src="" alt="Project detail" class="w-full h-72 md:h-full object-cover">
+      </div>
+      <div class="md:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <p id="modal-location" class="text-[10px] uppercase tracking-[0.26em] text-brass mb-2"></p>
+          <h3 id="modal-title" class="font-serif text-3xl text-slateDeep mb-4"></h3>
+          <div class="w-12 h-px bg-brass mb-5"></div>
+          <p id="modal-desc" class="text-sm text-charcoal/80 leading-relaxed font-light mb-6"></p>
+          <div class="space-y-2 border-t border-slateDeep/10 pt-4 text-xs">
+            <p><span class="uppercase tracking-[0.18em] text-charcoal/50">Scope:</span> <span id="modal-scope" class="text-slateDeep font-medium"></span></p>
+            <p><span class="uppercase tracking-[0.18em] text-charcoal/50">Size:</span> <span id="modal-sqft" class="text-slateDeep font-medium"></span></p>
+          </div>
+        </div>
+        <a href="#contact" id="modal-inquire" class="mt-7 block text-center bg-slateDeep hover:bg-brass hover:text-obsidian text-white text-[10px] uppercase tracking-[0.22em] py-3.5 transition-colors rounded-sm">
+          Inquire About a Similar Build
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const preloader = document.getElementById('preloader');
+      const preloaderFill = document.getElementById('preloader-fill');
+      const header = document.getElementById('main-header');
+
+      // Classic Preloader Trigger
+      function runPreloader(callback, duration = 900) {
+        preloader.classList.remove('is-hidden');
+        preloaderFill.style.transition = 'none';
+        preloaderFill.style.width = '0%';
+        void preloaderFill.offsetWidth; // Force reflow
+        preloaderFill.style.transition = `width ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+        preloaderFill.style.width = '100%';
+
+        setTimeout(() => {
+          if (typeof callback === 'function') callback();
+          preloader.classList.add('is-hidden');
+        }, duration + 120);
+      }
+
+      // Initial page load animation
+      runPreloader(null, 950);
+
+      // Header scroll transition
+      function updateHeader() {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateHeader);
+      updateHeader();
+
+      // Classic transition on navigation / Home clicks
+      document.querySelectorAll('a[data-transition="true"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          e.preventDefault();
+          closeMobileDrawer();
+
+          const target = document.querySelector(href);
+          if (!target) return;
+
+          runPreloader(() => {
+            const offset = href === '#home' ? 0 : target.getBoundingClientRect().top + window.scrollY - 78;
+            window.scrollTo({ top: offset, behavior: 'auto' });
+          }, 520);
+        });
+      });
+
+      // Mobile Drawer Controls
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobilePanel = document.getElementById('mobile-panel');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileCloseBtn = document.getElementById('mobile-close-btn');
+      const mobileBackdrop = document.getElementById('mobile-backdrop');
+
+      function openMobileDrawer() {
+        mobileDrawer.classList.remove('invisible', 'opacity-0');
+        mobilePanel.classList.remove('translate-x-full');
+      }
+      function closeMobileDrawer() {
+        mobileDrawer.classList.add('opacity-0');
+        mobilePanel.classList.add('translate-x-full');
+        setTimeout(() => mobileDrawer.classList.add('invisible'), 300);
+      }
+
+      mobileMenuBtn.addEventListener('click', openMobileDrawer);
+      mobileCloseBtn.addEventListener('click', closeMobileDrawer);
+      mobileBackdrop.addEventListener('click', closeMobileDrawer);
+
+      // Scroll-triggered Reveal Animations (IntersectionObserver)
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Portfolio Filter Logic
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-slateDeep', 'text-white', 'border-slateDeep');
+            b.classList.add('bg-transparent', 'text-charcoal', 'border-slateDeep/20');
+          });
+          btn.classList.add('bg-slateDeep', 'text-white', 'border-slateDeep');
+          btn.classList.remove('bg-transparent', 'text-charcoal', 'border-slateDeep/20');
+
+          portfolioItems.forEach(item => {
+            const category = item.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              item.classList.remove('is-filtered-out');
+            } else {
+              item.classList.add('is-filtered-out');
+            }
+          });
+        });
+      });
+
+      // Portfolio Lightbox Modal
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalImg = document.getElementById('modal-img');
+      const modalTitle = document.getElementById('modal-title');
+      const modalLocation = document.getElementById('modal-location');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalScope = document.getElementById('modal-scope');
+      const modalSqft = document.getElementById('modal-sqft');
+      const modalInquire = document.getElementById('modal-inquire');
+
+      portfolioItems.forEach(item => {
+        item.addEventListener('click', () => {
+          modalImg.src = item.getAttribute('data-img');
+          modalTitle.textContent = item.getAttribute('data-title');
+          modalLocation.textContent = item.getAttribute('data-location');
+          modalDesc.textContent = item.getAttribute('data-desc');
+          modalScope.textContent = item.getAttribute('data-scope');
+          modalSqft.textContent = item.getAttribute('data-sqft');
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      modalInquire.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeModal();
+        const contactSection = document.getElementById('contact');
+        window.scrollTo({ top: contactSection.offsetTop - 78, behavior: 'smooth' });
+      });
+
+      // Netlify-Ready Form Submission Handling
+      const contactForm = document.getElementById('contact-form');
+      const formSuccess = document.getElementById('form-success');
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
+        }).catch(() => {
+          // Proceed gracefully to confirmation state for preview environments
+        }).finally(() => {
+          contactForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
